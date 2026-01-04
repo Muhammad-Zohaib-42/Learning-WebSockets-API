@@ -1,19 +1,19 @@
 const socket = new WebSocket("ws://localhost:8080")
+const messageList =  document.querySelector("#messages")
+const button = document.querySelector("button")
+const input = document.querySelector("input")
 
 socket.onopen = () => {
     console.log("connected to the server")
-
-    socket.send("hello server")
 }
 
 socket.onmessage = (event) => {
-    console.log("message from server", event.data)
+    const li = document.createElement("li")
+    li.innerText = event.data
+    messageList.appendChild(li)
 }
 
-socket.onclose = () => {
-    console.log("connection closed")
-}
-
-socket.onerror = (error) => {
-    console.log("WebSockets error", error)
-}
+button.addEventListener("click", () => {
+    socket.send(input.value)
+    input.value = ''
+})
